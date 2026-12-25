@@ -4,7 +4,7 @@ A fast, scrapable **Hindi-dubbed anime REST API** built on [AnimeSalt](https://a
 
 No database required — responses are cached in Redis (optional) or in memory, so it deploys anywhere Node runs: Vercel, Render, Railway, or a plain VPS.
 
-> **Live demo:** `https://hindidubbedanimeapi.vercel.app` (auto-deploys from `main`)
+> **Live demo:** `https://anime-api-ashen-chi.vercel.app` (auto-deploys from `main`)
 
 ---
 
@@ -71,30 +71,30 @@ All endpoints return JSON with the shape `{ success, cached, results }` (`cached
 
 ```bash
 # Home feed
-curl https://hindidubbedanimeapi.vercel.app/api
+curl https://anime-api-ashen-chi.vercel.app/api
 
 # Search
-curl "https://hindidubbedanimeapi.vercel.app/api/search?s=one%20piece&page=1"
+curl "https://anime-api-ashen-chi.vercel.app/api/search?s=one%20piece&page=1"
 
 # Details with AniList mapping
-curl "https://hindidubbedanimeapi.vercel.app/api/info?id=firefly-wedding&anilist=true"
+curl "https://anime-api-ashen-chi.vercel.app/api/info?id=firefly-wedding&anilist=true"
 
 # Episodes (includes servers per episode)
-curl "https://hindidubbedanimeapi.vercel.app/api/episode?id=one-piece"
+curl "https://anime-api-ashen-chi.vercel.app/api/episode?id=one-piece"
 
 # Streams for episode 8 (accepts 8, "ep-8" or "Episode 8")
-curl "https://hindidubbedanimeapi.vercel.app/api/stream?id=one-piece&ep=8"
+curl "https://anime-api-ashen-chi.vercel.app/api/stream?id=one-piece&ep=8"
 
 # Movies only
-curl "https://hindidubbedanimeapi.vercel.app/api/movies?page=1"
+curl "https://anime-api-ashen-chi.vercel.app/api/movies?page=1"
 
 # Browse by genre / dub language
-curl "https://hindidubbedanimeapi.vercel.app/api/genre?id=action"
-curl "https://hindidubbedanimeapi.vercel.app/api/genre?id=hindi"
+curl "https://anime-api-ashen-chi.vercel.app/api/genre?id=action"
+curl "https://anime-api-ashen-chi.vercel.app/api/genre?id=hindi"
 
 # AniList mapping
-curl "https://hindidubbedanimeapi.vercel.app/api/anilist?q=one%20piece"
-curl "https://hindidubbedanimeapi.vercel.app/api/anilist?id=21"
+curl "https://anime-api-ashen-chi.vercel.app/api/anilist?q=one%20piece"
+curl "https://anime-api-ashen-chi.vercel.app/api/anilist?id=21"
 ```
 
 ### Sample: `GET /api/stream?id=one-piece&ep=1`
