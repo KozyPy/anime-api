@@ -65,6 +65,7 @@ All endpoints return JSON with the shape `{ success, cached, results }` (`cached
 | `GET /api/movie` | `id` (required) | Movie details + stream links in one call |
 | `GET /api/genre` | `id` (required), `page` | Browse by genre or audio language |
 | `GET /api/anilist` | `q` **or** `id`, `page` | AniList search / lookup (mapping titles → AniList ids) |
+| `GET /api/resolve` | `url` (required) | Resolve an embed URL through its redirect chain to a directly playable media URL |
 | `GET /api/health` | — | Health probe (uptime, cache backend, source) |
 
 ### Examples
@@ -95,6 +96,9 @@ curl "https://anime-api-ashen-chi.vercel.app/api/genre?id=hindi"
 # AniList mapping
 curl "https://anime-api-ashen-chi.vercel.app/api/anilist?q=one%20piece"
 curl "https://anime-api-ashen-chi.vercel.app/api/anilist?id=21"
+
+# Resolve an embed URL (follows redirects, returns direct media URL)
+curl "https://anime-api-ashen-chi.vercel.app/api/resolve?url=https://player.abyssplayer.com/96cd6HrUh"
 ```
 
 ### Sample: `GET /api/stream?id=one-piece&ep=1`
@@ -109,14 +113,28 @@ curl "https://anime-api-ashen-chi.vercel.app/api/anilist?id=21"
     "episode": 1,
     "title": "Episode 1",
     "servers": [
-      { "server": "HD-1", "embed": "https://player.abyssplayer.com/...", "lang": "Multi-Language" },
-      { "server": "HD-2", "embed": "https://filesforever.link/embed/...", "lang": "Hindi" }
+      {
+        "server": "HD-1",
+        "embed": "https://player.abyssplayer.com/...",
+        "lang": "Multi-Language",
+        "finalUrl": "https://abyssplayer.com/...",
+        "direct": "https://cdn.example.com/episode01.m3u8",
+        "provider": "abyssplayer"
+      },
+      {
+        "server": "HD-2",
+        "embed": "https://filesforever.link/embed/...",
+        "lang": "Hindi",
+        "finalUrl": "https://pro.theneozen.com/svid/...",
+        "direct": null,
+        "provider": "theneozen"
+      }
     ]
   }
 }
 ```
 
-Use any `embed` URL as an iframe `src`:
+Use any `direct` URL (when present) in a native player, or any `embed` URL as an iframe `src`:
 
 ```html
 <iframe src="https://player.abyssplayer.com/..." allowfullscreen></iframe>

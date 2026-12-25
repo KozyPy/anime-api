@@ -23,6 +23,7 @@ const seriesRoutes = require("./routes/series.routes");
 const streamRoutes = require("./routes/stream.routes");
 const genreRoutes = require("./routes/genre.routes");
 const anilistRoutes = require("./routes/anilist.routes");
+const resolveRoutes = require("./routes/resolve.routes");
 
 const notFound = require("./middlewares/notFound");
 const errorHandler = require("./middlewares/error");
@@ -58,6 +59,7 @@ app.get("/", (req, res) => {
       "/api/movie?id=<slug>",
       "/api/genre?id=<genre|audio>&page=<n>",
       "/api/anilist?q=<title> | ?id=<anilistId>",
+      "/api/resolve?url=<embed-url>",
       "/api/health",
     ],
   });
@@ -92,6 +94,7 @@ app.use("/api/stream", streamRoutes);
 app.use("/api/movie", movieRoutes);
 app.use("/api/genre", genreRoutes);
 app.use("/api/anilist", anilistRoutes);
+app.use("/api/resolve", resolveRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

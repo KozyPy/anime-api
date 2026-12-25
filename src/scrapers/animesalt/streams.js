@@ -8,6 +8,7 @@
  */
 const episodeScraper = require("./episodes");
 const { cleanText } = require("./client");
+const { resolveStream } = require("../resolver");
 
 async function streamScraper(animeId, season = 1, ep = 1) {
   const data = await episodeScraper(animeId, season);
@@ -26,12 +27,32 @@ async function streamScraper(animeId, season = 1, ep = 1) {
 
   if (!match) return [];
 
+  // Best-effort: resolve each server's embed through its redirect chain so
+  // clients get a directly playable URL when one exists (`direct` field).
+  // Failures degrade to the original embed URL — never block the response.
+  const servers = await Promise.all(
+    match.servers.map(async (server) => {
+      if (!server.embed) return server;
+      try {
+        const resolved = await resolveStream(server.embed);
+        return {
+          ...server,
+          finalUrl: resolved.finalUrl,
+          direct: resolved.direct ? resolved.mediaUrl : null,
+          provider: resolved.provider,
+        };
+      } catch {
+        return server;
+      }
+    })
+  );
+
   return {
     slug: data.slug,
     season: match.season,
     episode: match.episode,
     title: match.title,
-    servers: match.servers,
+    servers,
   };
 }
 
