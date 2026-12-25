@@ -6,6 +6,8 @@ No database required — responses are cached in Redis (optional) or in memory, 
 
 > **Live demo:** `https://anime-api-ashen-chi.vercel.app` (auto-deploys from `main`)
 
+> 📺 **Android app:** [AnimeStream](https://github.com/KozyPy/anime-stream) — a Crunchyroll-style open-source app built on this API (multiple server support, ExoPlayer, My List, Continue Watching).
+
 ---
 
 ## ✨ Features
