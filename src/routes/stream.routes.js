@@ -1,8 +1,13 @@
+const streamController = require("../controllers/stream.controllers");
 const express = require("express");
-const toonstreamController = require("../controllers/stream.controllers.js");
 
-const router = express.Router();
+const streamRoute = express.Router();
 
-router.get("/", toonstreamController);
+/**
+ * @route   GET /api/stream?id=<slug>&season=<n>&ep=<episode>
+ * @desc    Resolved embed URLs for one episode
+ * @access  Public
+ */
+streamRoute.get("/", streamController);
 
-module.exports = router;
+module.exports = streamRoute;

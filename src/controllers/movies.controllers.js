@@ -1,28 +1,27 @@
-const scraperMovies = require("../scrapers/movies")
-const redis = require("../configs/redis")
+/**
+ * GET /api/movies?page=<n> — paginated movie listing.
+ */
+const moviesScraper = require("../scrapers/animesalt/movies");
+const { cached } = require("../utils/cache");
+
+const CACHE_TTL = 1800; // 30 minutes
 
 const moviesController = async (req, res, next) => {
-    try {
-        const page = req.query.page
-        const key = `movie-${page}`
-        const cachedData = await redis.get(key)
-        if (cachedData) {
-            res.json({
-                success: true,
-                results: cachedData
-            })
-        }
-        const results = await scraperMovies(page)
-        await redis.set(key, results, {
-            ex: 45000
-        })
-        res.json({
-            success: true,
-            results
-        })
-    } catch (err) {
-        next(err)
-    }
-}
+  try {
+    const page = req.query.page || 1;
+    const key = `movies:${page}`;
+    const { data, cached: fromCache } = await cached(key, CACHE_TTL, () =>
+      moviesScraper(page)
+    );
 
-module.exports = moviesController
+    res.json({
+      success: true,
+      cached: fromCache,
+      results: data,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = moviesController;

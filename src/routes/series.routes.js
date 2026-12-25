@@ -1,8 +1,13 @@
-const seriesController = require("../controllers/series.controllers.js")
-const express = require("express")
+const seriesController = require("../controllers/series.controllers");
+const express = require("express");
 
-const seriesRoute = express.Router()
+const seriesRoute = express.Router();
 
-seriesRoute.get("/",seriesController)
+/**
+ * @route   GET /api/series?page=<n>
+ * @desc    Paginated series listing
+ * @access  Public
+ */
+seriesRoute.get("/", seriesController);
 
-module.exports = seriesRoute
+module.exports = seriesRoute;

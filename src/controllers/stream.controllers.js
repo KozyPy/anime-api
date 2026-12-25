@@ -1,52 +1,47 @@
-const toonStream = require("../scrapers/streams/ToonStream.js");
-const redis = require("../configs/redis.js")
-const toonstreamController = async (req, res) => {
-    try {
-        const { id, season, ep } = req.query;
-        const key = `${id}-${season}x${ep}`
+/**
+ * GET /api/stream?id=<slug>&season=<n>&ep=<episode>
+ *
+ * Resolves the embeddable stream URLs for one episode.
+ * `ep` accepts numbers ("8"), slugs ("ep-8") or titles ("Episode 8").
+ * `season` is optional (defaults to 1).
+ */
+const streamScraper = require("../scrapers/animesalt/streams");
+const { cached } = require("../utils/cache");
 
-        if (!id || !season || !ep) {
-            return res.status(400).json({
-                success: false,
-                message: "Missing required query parameters (id, season, ep)"
-            });
-        }
-        const cachedData = await redis.get(key)
-        if(cachedData){
-            res.json({
-                success:true,
-                message: "Stream Found!!",
-                results: cachedData
-            })
-        }
-        const results = await toonStream(id, season, ep) || [];
+const CACHE_TTL = 3600; // 1 hour
 
-        await redis.set(key,JSON.stringify(results),{
-            ex: 86400
-        })
+const streamController = async (req, res, next) => {
+  try {
+    const { id, season = 1, ep } = req.query;
 
-        if (results.length === 0) {
-            return res.status(404).json({
-                success: false,
-                message: "Data Not Found!!",
-                results: []
-            });
-        }
-
-        return res.status(200).json({
-            success: true,
-            message: "Data Found!!",
-            results
-        });
-
-    } catch (err) {
-        console.error("Controller Error:", err);
-
-        return res.status(500).json({
-            success: false,
-            message: "Internal Server Error"
-        });
+    if (!id || !ep) {
+      return res.status(400).json({
+        success: false,
+        message: "Missing required query parameters (id, ep)",
+      });
     }
+
+    const key = `stream:${String(id).trim().toLowerCase()}:${season}:${ep}`;
+    const { data, cached: fromCache } = await cached(key, CACHE_TTL, () =>
+      streamScraper(id, season, ep)
+    );
+
+    if (!data || !data.servers || !data.servers.length) {
+      return res.status(404).json({
+        success: false,
+        message: `No streams found for ${id} episode ${ep}`,
+        results: [],
+      });
+    }
+
+    res.json({
+      success: true,
+      cached: fromCache,
+      results: data,
+    });
+  } catch (err) {
+    next(err);
+  }
 };
 
-module.exports = toonstreamController;
+module.exports = streamController;

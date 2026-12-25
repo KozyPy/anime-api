@@ -1,34 +1,36 @@
-const searchScraper = require("../scrapers/search")
-const redis = require("../configs/redis")
+/**
+ * GET /api/search?s=<keyword>&page=<n>
+ */
+const searchScraper = require("../scrapers/animesalt/search");
+const { cached } = require("../utils/cache");
+
+const CACHE_TTL = 300; // 5 minutes
+
 const searchController = async (req, res, next) => {
   try {
-    const keyword = req.query.s
-    const page = req.query.page || 1
-    const key = (`${keyword}-${page}`)
-    if (!keyword) {
-      res.status(400)
-      throw new Error("Keyword is required")
+    const keyword = req.query.s || req.query.q;
+    const page = req.query.page || 1;
+
+    if (!keyword || !String(keyword).trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Search keyword is required (?s=<keyword>)",
+      });
     }
-    const cachedData = await redis.get(key)
-    if(cachedData){
-      res.json({
-        success: true,
-        results: cachedData
-      })
-    }
-    const results = await searchScraper(keyword, page)
-    await redis.set(key,JSON.stringify(results),{
-      ex: 120
-    })
+
+    const key = `search:${String(keyword).trim().toLowerCase()}:${page}`;
+    const { data, cached: fromCache } = await cached(key, CACHE_TTL, () =>
+      searchScraper(keyword, page)
+    );
+
     res.json({
       success: true,
-      mmessage: "Data Found!!",
-      results
-    })
-
+      cached: fromCache,
+      results: data,
+    });
   } catch (err) {
-    next(err)
+    next(err);
   }
-}
+};
 
-module.exports = searchController
+module.exports = searchController;

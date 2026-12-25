@@ -1,8 +1,13 @@
-const infoController = require("../controllers/info.controllers")
-const express = require("express")
+const infoController = require("../controllers/info.controllers");
+const express = require("express");
 
-const infoRoute = express.Router()
+const infoRoute = express.Router();
 
-infoRoute.get("/",infoController)
+/**
+ * @route   GET /api/info?id=<slug>[&anilist=true]
+ * @desc    Anime / movie details (optionally mapped to AniList)
+ * @access  Public
+ */
+infoRoute.get("/", infoController);
 
-module.exports = infoRoute
+module.exports = infoRoute;

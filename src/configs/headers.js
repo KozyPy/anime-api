@@ -1,11 +1,15 @@
+/**
+ * Browser-like headers used for every outbound scraping request so the
+ * upstream sites serve us the same HTML a real visitor would get.
+ */
 const DEFAULT_HEADERS = {
   "User-Agent":
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121 Safari/537.36",
-  "Accept":
+  Accept:
     "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
   "Accept-Language": "en-US,en;q=0.9",
-  "Referer": "https://toonstream.dad/",
-  "Connection": "keep-alive",
+  Referer: "https://animesalt.me/",
+  Connection: "keep-alive",
 };
 
-module.exports = DEFAULT_HEADERS
+module.exports = DEFAULT_HEADERS;

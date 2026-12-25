@@ -1,25 +1,31 @@
 {
   "name": "anime-api",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Hindi-dubbed anime scraping API (AnimeSalt) with AniList mapping — search, series, movies, episodes, streams and genres",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "anime",
+    "api",
+    "scraper",
+    "hindi-dubbed",
+    "anilist"
+  ],
+  "author": "KozyPy",
   "license": "ISC",
-  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "@upstash/redis": "^1.36.3",
     "axios": "^1.13.5",
     "cheerio": "^1.2.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
-    "ejs": "^5.0.1",
-    "express": "^5.2.1",
-    "form-data": "^4.0.5",
-    "mongoos": "^0.0.1-security"
+    "express": "^5.2.1"
   }
 }

@@ -1,13 +1,13 @@
-const searchController = require("../controllers/search.controllers")
-const express = require("express")
+const searchController = require("../controllers/search.controllers");
+const express = require("express");
 
-const searchRoute = express.Router()
+const searchRoute = express.Router();
 
 /**
- * @router For /api/search
- * @desc Router For Search Route
- * @access Public
+ * @route   GET /api/search?s=<keyword>&page=<n>
+ * @desc    Search anime by keyword
+ * @access  Public
  */
-searchRoute.get("/",searchController)
+searchRoute.get("/", searchController);
 
-module.exports = searchRoute
+module.exports = searchRoute;
